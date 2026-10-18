@@ -40,13 +40,15 @@ Pendientes a revisar en `goals-server` (fase posterior):
 
 ## 3. Alcance por fases
 
-> **Estado (2026-10-18):** Fases 0, 1 y 2 implementadas y probadas en emulador contra goals-server local. Pendiente: primer push (para que corra CI), Fases 3 y 4.
+> **Estado (2026-10-18):** Fases 0–3 implementadas y probadas en emulador contra goals-server local; CI en verde en GitHub. Pendiente: Fase 4 (calidad y lanzamiento).
 >
 > Decisiones tomadas al implementar:
 > - Inicio, Movimientos y Presupuesto comparten un selector de **mes** (‹ octubre 2026 ›); no se ofrece "año" ni "todo" en móvil.
 > - "Presupuesto" combina el presupuesto total del mes (`/budgets`) y los límites mensuales por categoría (`monthlyBudget`).
 > - El historial se descarga completo y se filtra en el cliente (igual que la web), porque los filtros por tipo no existen en el API.
 > - Si la descripción queda vacía al registrar rápido, se usa el nombre de la categoría (el servidor la exige).
+> - Modo sin conexión: cada lista guarda su última respuesta por usuario y la muestra (con aviso) si no hay red. Es de solo lectura: guardar cambios requiere conexión.
+> - Gráficas: evolución mensual por categoría de un año (`/stats/categories-timeline?period=YYYY`), con las 5 de mayor gasto activas por defecto.
 
 ### Fase 0 — Preparación (semana 1)
 - Instalar Flutter SDK, Android Studio, SDK/emulador Android; `flutter doctor` en verde.

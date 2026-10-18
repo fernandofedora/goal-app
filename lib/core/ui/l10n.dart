@@ -8,9 +8,20 @@ extension L10nX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 }
 
+/// Error de validación con un mensaje ya traducido, listo para mostrar.
+class UserFacingException implements Exception {
+  const UserFacingException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
 /// Texto para mostrar al usuario a partir de cualquier error.
 String describeError(BuildContext context, Object error) {
   final l10n = context.l10n;
+  if (error is UserFacingException) return error.message;
   if (error is AuthException) {
     return switch (error.error) {
       AuthError.invalidCredentials => l10n.errorInvalidCredentials,

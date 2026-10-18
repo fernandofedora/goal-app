@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/network/cached.dart';
 import '../core/ui/l10n.dart';
 import '../features/transactions/presentation/transaction_form.dart';
 import 'theme.dart';
@@ -10,7 +12,7 @@ import 'theme.dart';
 /// El "+" no es una pestaña: abre el registro rápido encima de la pantalla
 /// actual. Por eso los índices de la barra (5) no coinciden con las ramas
 /// del router (4).
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
@@ -32,11 +34,42 @@ class AppShell extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
+    final offline = ref.watch(offlineProvider);
     return Scaffold(
-      body: shell,
+      body: Column(
+        children: [
+          Expanded(child: shell),
+          if (offline)
+            Material(
+              color: scheme.tertiaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Space.gutter,
+                  vertical: Space.sm,
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.cloud_off,
+                      size: 18,
+                      color: scheme.onTertiaryContainer,
+                    ),
+                    const SizedBox(width: Space.sm),
+                    Expanded(
+                      child: Text(
+                        l10n.offlineBanner,
+                        style: TextStyle(color: scheme.onTertiaryContainer),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _barIndex,
         onDestinationSelected: (i) => _onSelected(context, i),

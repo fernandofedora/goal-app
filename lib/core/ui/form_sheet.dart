@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../app/theme.dart';
 import 'common.dart';
@@ -144,4 +145,46 @@ class FieldLabel extends StatelessWidget {
     padding: const EdgeInsets.only(top: Space.lg, bottom: Space.sm),
     child: Text(text, style: Theme.of(context).textTheme.labelLarge),
   );
+}
+
+/// Campo de fecha que abre el selector del sistema.
+class DateField extends StatelessWidget {
+  const DateField({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    this.firstDate,
+    this.lastDate,
+  });
+
+  final String label;
+  final DateTime value;
+  final ValueChanged<DateTime> onChanged;
+  final DateTime? firstDate;
+  final DateTime? lastDate;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return InkWell(
+      borderRadius: BorderRadius.circular(Radii.input),
+      onTap: () async {
+        final picked = await showDatePicker(
+          context: context,
+          initialDate: value,
+          firstDate: firstDate ?? DateTime(2000),
+          lastDate: lastDate ?? DateTime(2100),
+        );
+        if (picked != null) onChanged(picked);
+      },
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: label,
+          prefixIcon: const Icon(Icons.event_outlined),
+        ),
+        child: Text(DateFormat.yMMMd(locale).format(value)),
+      ),
+    );
+  }
 }

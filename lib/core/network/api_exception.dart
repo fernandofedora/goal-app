@@ -32,8 +32,9 @@ class ApiException implements Exception {
       case DioExceptionType.badResponse:
         final status = e.response?.statusCode;
         final data = e.response?.data;
-        final message = data is Map && data['message'] is String
-            ? data['message'] as String
+        // `/scheduled-payments` responde `{ msg }`; el resto `{ message }`.
+        final message = data is Map
+            ? (data['message'] ?? data['msg']) as String?
             : null;
         return ApiException(
           _kindForStatus(status),

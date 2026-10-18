@@ -26,8 +26,6 @@ class MoreScreen extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final version = ref.watch(_packageInfoProvider).value?.version;
 
-    void soon() => showInfoSnackBar(context, l10n.commonComingSoon);
-
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navMore)),
       body: ListView(
@@ -46,8 +44,21 @@ class MoreScreen extends ConsumerWidget {
               subtitle: Text(user.email),
             ),
           SectionHeader(l10n.moreFinanceSection),
-          _NavTile(Icons.savings_outlined, l10n.moreSavings, soon),
-          _NavTile(Icons.event_repeat_outlined, l10n.moreScheduled, soon),
+          _NavTile(
+            Icons.savings_outlined,
+            l10n.moreSavings,
+            () => context.push('/more/savings'),
+          ),
+          _NavTile(
+            Icons.event_repeat_outlined,
+            l10n.moreScheduled,
+            () => context.push('/more/scheduled'),
+          ),
+          _NavTile(
+            Icons.show_chart,
+            l10n.moreCharts,
+            () => context.push('/more/charts'),
+          ),
           _NavTile(
             Icons.category_outlined,
             l10n.moreCategories,

@@ -2,6 +2,7 @@ import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/network/cached.dart';
 import '../../../core/network/crud.dart';
 import '../../../core/utils/json.dart';
 import '../../../core/utils/user_scope.dart';
@@ -50,5 +51,6 @@ final accountsApiProvider = Provider<CrudApi<Account>>(
 
 final accountsProvider = FutureProvider<List<Account>>((ref) {
   ref.watchUserId();
-  return ref.watch(accountsApiProvider).list();
+  final api = ref.watch(accountsApiProvider);
+  return cachedFetch(ref, 'accounts', api.listJson, api.parseList);
 });

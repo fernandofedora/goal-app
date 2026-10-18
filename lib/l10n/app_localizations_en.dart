@@ -482,4 +482,161 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profilePasswordChanged => 'Password updated';
+
+  @override
+  String get offlineBanner => 'Offline — showing saved data';
+
+  @override
+  String get savingsEmptyTitle => 'No savings plans yet';
+
+  @override
+  String get savingsEmptyBody => 'Create a goal and track how close you are.';
+
+  @override
+  String get savingsNew => 'New plan';
+
+  @override
+  String get savingsEdit => 'Edit plan';
+
+  @override
+  String get savingsName => 'Name';
+
+  @override
+  String get savingsTarget => 'Target amount';
+
+  @override
+  String get savingsLinkedCategory => 'Linked category';
+
+  @override
+  String get savingsLinkedHint =>
+      'Transactions in this category count as contributions.';
+
+  @override
+  String get savingsNoLink => 'None';
+
+  @override
+  String get savingsArchived => 'Archived';
+
+  @override
+  String get savingsArchive => 'Archive plan';
+
+  @override
+  String savingsDeleteConfirm(String name) {
+    return 'Delete the plan \"$name\" and its contributions?';
+  }
+
+  @override
+  String savingsRemaining(String amount) {
+    return '$amount to go';
+  }
+
+  @override
+  String get savingsReached => 'Goal reached!';
+
+  @override
+  String get savingsContributions => 'Contributions';
+
+  @override
+  String get savingsAddContribution => 'Add contribution';
+
+  @override
+  String get savingsNoContributions => 'No contributions yet';
+
+  @override
+  String savingsAuto(String category) {
+    return 'Automatic · $category';
+  }
+
+  @override
+  String get savingsContributionDeleteConfirm => 'Delete this contribution?';
+
+  @override
+  String get savingsNote => 'Note';
+
+  @override
+  String get scheduledEmptyTitle => 'No scheduled payments';
+
+  @override
+  String get scheduledEmptyBody =>
+      'Recurring income and bills are recorded automatically on their date.';
+
+  @override
+  String get scheduledNew => 'New scheduled payment';
+
+  @override
+  String get scheduledEdit => 'Edit scheduled payment';
+
+  @override
+  String get scheduledName => 'Name';
+
+  @override
+  String get scheduledPeriod => 'Repeats';
+
+  @override
+  String get scheduledStart => 'Starts';
+
+  @override
+  String get scheduledEnd => 'Ends';
+
+  @override
+  String get scheduledSpecificDay => 'Day of the month';
+
+  @override
+  String scheduledNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get scheduledPaused => 'Paused';
+
+  @override
+  String scheduledMonthlyEstimate(String amount) {
+    return 'About $amount per month in active expenses';
+  }
+
+  @override
+  String scheduledDeleteConfirm(String name) {
+    return 'Delete \"$name\"? Transactions already recorded stay.';
+  }
+
+  @override
+  String get scheduledCategoryRequired => 'Choose a category';
+
+  @override
+  String get scheduledEndBeforeStart => 'The end date must be after the start';
+
+  @override
+  String get periodDaily => 'Daily';
+
+  @override
+  String get periodWeekly => 'Weekly';
+
+  @override
+  String get periodBiWeekly => 'Every 2 weeks';
+
+  @override
+  String get periodMonthly => 'Monthly';
+
+  @override
+  String get periodQuarterly => 'Quarterly';
+
+  @override
+  String get periodYearly => 'Yearly';
+
+  @override
+  String get moreCharts => 'Charts';
+
+  @override
+  String get chartsTitle => 'Spending by category';
+
+  @override
+  String get chartsEmpty => 'No expenses with a category this year';
+
+  @override
+  String chartsTotalYear(String year) {
+    return 'Total $year';
+  }
+
+  @override
+  String get scheduledDayInvalid => 'Enter a day from 1 to 31';
 }

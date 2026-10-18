@@ -17,6 +17,7 @@ Future<void> pumpApp(
   final p = await memoryPrefs(prefs);
   await tester.pumpWidget(
     ProviderScope(
+      retry: (_, _) => null,
       overrides: [
         sessionStorageProvider.overrideWithValue(
           storage ?? MemorySessionStorage(),

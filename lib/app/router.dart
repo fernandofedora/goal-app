@@ -11,9 +11,13 @@ import '../features/budgets/presentation/budgets_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/accounts/presentation/accounts_screen.dart';
 import '../features/cards/presentation/cards_screen.dart';
+import '../features/charts/presentation/charts_screen.dart';
 import '../features/categories/presentation/categories_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
+import '../features/savings/presentation/savings_plan_screen.dart';
+import '../features/savings/presentation/savings_screen.dart';
+import '../features/scheduled/presentation/scheduled_screen.dart';
 import '../features/transactions/presentation/transactions_screen.dart';
 import 'app_shell.dart';
 
@@ -92,6 +96,26 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'cards',
                     builder: (_, _) => const CardsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'savings',
+                    builder: (_, _) => const SavingsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':id',
+                        builder: (_, state) => SavingsPlanScreen(
+                          planId: int.parse(state.pathParameters['id']!),
+                        ),
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'scheduled',
+                    builder: (_, _) => const ScheduledScreen(),
+                  ),
+                  GoRoute(
+                    path: 'charts',
+                    builder: (_, _) => const ChartsScreen(),
                   ),
                   GoRoute(
                     path: 'profile',

@@ -2,6 +2,7 @@ import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/network/cached.dart';
 import '../../../core/network/crud.dart';
 import '../../../core/utils/json.dart';
 import '../../../core/utils/user_scope.dart';
@@ -43,5 +44,6 @@ final cardsApiProvider = Provider<CrudApi<PaymentCard>>(
 
 final cardsProvider = FutureProvider<List<PaymentCard>>((ref) {
   ref.watchUserId();
-  return ref.watch(cardsApiProvider).list();
+  final api = ref.watch(cardsApiProvider);
+  return cachedFetch(ref, 'cards', api.listJson, api.parseList);
 });

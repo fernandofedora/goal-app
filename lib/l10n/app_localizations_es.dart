@@ -483,4 +483,162 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get profilePasswordChanged => 'Contraseña actualizada';
+
+  @override
+  String get offlineBanner => 'Sin conexión — mostrando datos guardados';
+
+  @override
+  String get savingsEmptyTitle => 'Aún no hay planes de ahorro';
+
+  @override
+  String get savingsEmptyBody => 'Crea una meta y sigue cuánto te falta.';
+
+  @override
+  String get savingsNew => 'Nuevo plan';
+
+  @override
+  String get savingsEdit => 'Editar plan';
+
+  @override
+  String get savingsName => 'Nombre';
+
+  @override
+  String get savingsTarget => 'Monto objetivo';
+
+  @override
+  String get savingsLinkedCategory => 'Categoría vinculada';
+
+  @override
+  String get savingsLinkedHint =>
+      'Los movimientos de esta categoría cuentan como aportes.';
+
+  @override
+  String get savingsNoLink => 'Ninguna';
+
+  @override
+  String get savingsArchived => 'Archivado';
+
+  @override
+  String get savingsArchive => 'Archivar plan';
+
+  @override
+  String savingsDeleteConfirm(String name) {
+    return '¿Eliminar el plan \"$name\" y sus aportes?';
+  }
+
+  @override
+  String savingsRemaining(String amount) {
+    return 'Faltan $amount';
+  }
+
+  @override
+  String get savingsReached => '¡Meta alcanzada!';
+
+  @override
+  String get savingsContributions => 'Aportes';
+
+  @override
+  String get savingsAddContribution => 'Agregar aporte';
+
+  @override
+  String get savingsNoContributions => 'Aún no hay aportes';
+
+  @override
+  String savingsAuto(String category) {
+    return 'Automático · $category';
+  }
+
+  @override
+  String get savingsContributionDeleteConfirm => '¿Eliminar este aporte?';
+
+  @override
+  String get savingsNote => 'Nota';
+
+  @override
+  String get scheduledEmptyTitle => 'No hay pagos programados';
+
+  @override
+  String get scheduledEmptyBody =>
+      'Ingresos y cuentas recurrentes se registran solos en su fecha.';
+
+  @override
+  String get scheduledNew => 'Nuevo pago programado';
+
+  @override
+  String get scheduledEdit => 'Editar pago programado';
+
+  @override
+  String get scheduledName => 'Nombre';
+
+  @override
+  String get scheduledPeriod => 'Se repite';
+
+  @override
+  String get scheduledStart => 'Empieza';
+
+  @override
+  String get scheduledEnd => 'Termina';
+
+  @override
+  String get scheduledSpecificDay => 'Día del mes';
+
+  @override
+  String scheduledNext(String date) {
+    return 'Próximo: $date';
+  }
+
+  @override
+  String get scheduledPaused => 'Pausado';
+
+  @override
+  String scheduledMonthlyEstimate(String amount) {
+    return 'Unos $amount al mes en gastos activos';
+  }
+
+  @override
+  String scheduledDeleteConfirm(String name) {
+    return '¿Eliminar \"$name\"? Los movimientos ya registrados se mantienen.';
+  }
+
+  @override
+  String get scheduledCategoryRequired => 'Elige una categoría';
+
+  @override
+  String get scheduledEndBeforeStart =>
+      'La fecha final debe ser posterior al inicio';
+
+  @override
+  String get periodDaily => 'Diario';
+
+  @override
+  String get periodWeekly => 'Semanal';
+
+  @override
+  String get periodBiWeekly => 'Quincenal';
+
+  @override
+  String get periodMonthly => 'Mensual';
+
+  @override
+  String get periodQuarterly => 'Trimestral';
+
+  @override
+  String get periodYearly => 'Anual';
+
+  @override
+  String get moreCharts => 'Gráficas';
+
+  @override
+  String get chartsTitle => 'Gasto por categoría';
+
+  @override
+  String get chartsEmpty => 'Sin gastos con categoría este año';
+
+  @override
+  String chartsTotalYear(String year) {
+    return 'Total $year';
+  }
+
+  @override
+  String get scheduledDayInvalid => 'Escribe un día del 1 al 31';
 }

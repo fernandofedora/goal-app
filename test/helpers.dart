@@ -108,6 +108,8 @@ Future<ProviderContainer> makeContainer({
   Prefs? prefs,
 }) async {
   final container = ProviderContainer(
+    // Igual que en main(): sin reintentos automáticos.
+    retry: (_, _) => null,
     overrides: [
       sessionStorageProvider.overrideWithValue(
         storage ?? MemorySessionStorage(),

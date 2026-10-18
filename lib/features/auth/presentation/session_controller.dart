@@ -46,10 +46,16 @@ class SessionController extends Notifier<SessionState> {
   }
 
   Future<void> _restore() async {
-    final token = await _storage.readToken();
-    final user = await _storage.readUser();
+    // Tras cada pausa asíncrona: el provider pudo liberarse (p. ej. en tests
+    // o si el contenedor se descarta durante el arranque).
+    if (!ref.mounted) return;
+    final storage = _storage;
+    final token = await storage.readToken();
+    final user = await storage.readUser();
+    if (!ref.mounted) return;
     if (user == null || isTokenExpired(token)) {
-      await _storage.clear();
+      await storage.clear();
+      if (!ref.mounted) return;
       state = SignedOut(expired: token != null);
       return;
     }
@@ -73,7 +79,7 @@ class SessionController extends Notifier<SessionState> {
     if (current is! SignedIn) return;
     try {
       final fresh = current.user.merge(await _repo.me());
-      if (state is! SignedIn) return;
+      if (!ref.mounted || state is! SignedIn) return;
       final prefs = ref.read(prefsProvider);
       if (fresh.language != null) {
         await prefs.set(fresh.publicId, 'language', fresh.language!);

@@ -991,6 +991,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password updated'**
   String get profilePasswordChanged;
+
+  /// No description provided for @offlineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — showing saved data'**
+  String get offlineBanner;
+
+  /// No description provided for @savingsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No savings plans yet'**
+  String get savingsEmptyTitle;
+
+  /// No description provided for @savingsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a goal and track how close you are.'**
+  String get savingsEmptyBody;
+
+  /// No description provided for @savingsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New plan'**
+  String get savingsNew;
+
+  /// No description provided for @savingsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plan'**
+  String get savingsEdit;
+
+  /// No description provided for @savingsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get savingsName;
+
+  /// No description provided for @savingsTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount'**
+  String get savingsTarget;
+
+  /// No description provided for @savingsLinkedCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked category'**
+  String get savingsLinkedCategory;
+
+  /// No description provided for @savingsLinkedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions in this category count as contributions.'**
+  String get savingsLinkedHint;
+
+  /// No description provided for @savingsNoLink.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get savingsNoLink;
+
+  /// No description provided for @savingsArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get savingsArchived;
+
+  /// No description provided for @savingsArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive plan'**
+  String get savingsArchive;
+
+  /// No description provided for @savingsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the plan \"{name}\" and its contributions?'**
+  String savingsDeleteConfirm(String name);
+
+  /// No description provided for @savingsRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String savingsRemaining(String amount);
+
+  /// No description provided for @savingsReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached!'**
+  String get savingsReached;
+
+  /// No description provided for @savingsContributions.
+  ///
+  /// In en, this message translates to:
+  /// **'Contributions'**
+  String get savingsContributions;
+
+  /// No description provided for @savingsAddContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Add contribution'**
+  String get savingsAddContribution;
+
+  /// No description provided for @savingsNoContributions.
+  ///
+  /// In en, this message translates to:
+  /// **'No contributions yet'**
+  String get savingsNoContributions;
+
+  /// No description provided for @savingsAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic · {category}'**
+  String savingsAuto(String category);
+
+  /// No description provided for @savingsContributionDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this contribution?'**
+  String get savingsContributionDeleteConfirm;
+
+  /// No description provided for @savingsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get savingsNote;
+
+  /// No description provided for @scheduledEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No scheduled payments'**
+  String get scheduledEmptyTitle;
+
+  /// No description provided for @scheduledEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring income and bills are recorded automatically on their date.'**
+  String get scheduledEmptyBody;
+
+  /// No description provided for @scheduledNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New scheduled payment'**
+  String get scheduledNew;
+
+  /// No description provided for @scheduledEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit scheduled payment'**
+  String get scheduledEdit;
+
+  /// No description provided for @scheduledName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get scheduledName;
+
+  /// No description provided for @scheduledPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get scheduledPeriod;
+
+  /// No description provided for @scheduledStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get scheduledStart;
+
+  /// No description provided for @scheduledEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get scheduledEnd;
+
+  /// No description provided for @scheduledSpecificDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the month'**
+  String get scheduledSpecificDay;
+
+  /// No description provided for @scheduledNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String scheduledNext(String date);
+
+  /// No description provided for @scheduledPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get scheduledPaused;
+
+  /// No description provided for @scheduledMonthlyEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} per month in active expenses'**
+  String scheduledMonthlyEstimate(String amount);
+
+  /// No description provided for @scheduledDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"? Transactions already recorded stay.'**
+  String scheduledDeleteConfirm(String name);
+
+  /// No description provided for @scheduledCategoryRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get scheduledCategoryRequired;
+
+  /// No description provided for @scheduledEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date must be after the start'**
+  String get scheduledEndBeforeStart;
+
+  /// No description provided for @periodDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get periodDaily;
+
+  /// No description provided for @periodWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get periodWeekly;
+
+  /// No description provided for @periodBiWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 weeks'**
+  String get periodBiWeekly;
+
+  /// No description provided for @periodMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get periodMonthly;
+
+  /// No description provided for @periodQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get periodQuarterly;
+
+  /// No description provided for @periodYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get periodYearly;
+
+  /// No description provided for @moreCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts'**
+  String get moreCharts;
+
+  /// No description provided for @chartsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category'**
+  String get chartsTitle;
+
+  /// No description provided for @chartsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses with a category this year'**
+  String get chartsEmpty;
+
+  /// No description provided for @chartsTotalYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Total {year}'**
+  String chartsTotalYear(String year);
+
+  /// No description provided for @scheduledDayInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a day from 1 to 31'**
+  String get scheduledDayInvalid;
 }
 
 class _AppLocalizationsDelegate

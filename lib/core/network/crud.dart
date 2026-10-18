@@ -13,12 +13,19 @@ class CrudApi<T> {
   final String path;
   final FromJson<T> fromJson;
 
-  Future<List<T>> list({Map<String, dynamic>? query}) => _guard(() async {
-    final res = await _dio.get<List<dynamic>>(path, queryParameters: query);
-    return res.data!
-        .map((e) => fromJson(e as Map<String, dynamic>))
-        .toList(growable: false);
-  });
+  Future<List<T>> list({Map<String, dynamic>? query}) async =>
+      parseList(await listJson(query: query));
+
+  /// Respuesta cruda de `GET path` (para guardarla en caché).
+  Future<List<dynamic>> listJson({Map<String, dynamic>? query}) =>
+      _guard(() async {
+        final res = await _dio.get<List<dynamic>>(path, queryParameters: query);
+        return res.data!;
+      });
+
+  List<T> parseList(Object? json) => (json as List<dynamic>)
+      .map((e) => fromJson(e as Map<String, dynamic>))
+      .toList(growable: false);
 
   Future<T> create(Map<String, dynamic> body) => _guard(() async {
     final res = await _dio.post<Map<String, dynamic>>(path, data: body);

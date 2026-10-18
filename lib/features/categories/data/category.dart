@@ -2,6 +2,7 @@ import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/network/cached.dart';
 import '../../../core/network/crud.dart';
 import '../../../core/utils/json.dart';
 import '../../../core/utils/user_scope.dart';
@@ -58,7 +59,13 @@ final categoriesApiProvider = Provider<CrudApi<Category>>(
 
 final categoriesProvider = FutureProvider<List<Category>>((ref) async {
   ref.watchUserId();
-  final items = await ref.watch(categoriesApiProvider).list();
+  final api = ref.watch(categoriesApiProvider);
+  final items = await cachedFetch(
+    ref,
+    'categories',
+    api.listJson,
+    api.parseList,
+  );
   return [...items]
     ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 });

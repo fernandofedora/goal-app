@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/selected_month.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/network/cached.dart';
 import '../../../core/network/crud.dart';
 import '../../../core/utils/json.dart';
 import '../../../core/utils/user_scope.dart';
@@ -101,7 +102,8 @@ final transactionsApiProvider = Provider<CrudApi<Transaction>>(
 /// excluye cuentas "no integrar"). Se filtra en el cliente, como la web.
 final transactionsProvider = FutureProvider<List<Transaction>>((ref) {
   ref.watchUserId();
-  return ref.watch(transactionsApiProvider).list();
+  final api = ref.watch(transactionsApiProvider);
+  return cachedFetch(ref, 'transactions', api.listJson, api.parseList);
 });
 
 /// Movimientos del mes seleccionado.

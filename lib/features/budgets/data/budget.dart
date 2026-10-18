@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/network/cached.dart';
 import '../../../core/network/crud.dart';
 import '../../../core/utils/json.dart';
 import '../../../core/utils/user_scope.dart';
@@ -39,5 +40,6 @@ final budgetsApiProvider = Provider<CrudApi<Budget>>(
 
 final budgetsProvider = FutureProvider<List<Budget>>((ref) {
   ref.watchUserId();
-  return ref.watch(budgetsApiProvider).list();
+  final api = ref.watch(budgetsApiProvider);
+  return cachedFetch(ref, 'budgets', api.listJson, api.parseList);
 });

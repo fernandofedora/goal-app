@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_exception.dart';
+import '../../../core/network/cached.dart';
 import '../../../core/utils/json.dart';
 import '../../../core/utils/user_scope.dart';
 
@@ -71,15 +72,16 @@ final summaryProvider = FutureProvider.family<Summary, String>((
   period,
 ) async {
   ref.watchUserId();
-  try {
-    final res = await ref
-        .watch(dioProvider)
-        .get<Map<String, dynamic>>(
-          '/stats/summary',
-          queryParameters: {'period': period},
-        );
-    return Summary.fromJson(res.data!);
-  } on DioException catch (e) {
-    throw ApiException.from(e);
-  }
+  final dio = ref.watch(dioProvider);
+  return cachedFetch(ref, 'summary:$period', () async {
+    try {
+      final res = await dio.get<Map<String, dynamic>>(
+        '/stats/summary',
+        queryParameters: {'period': period},
+      );
+      return res.data;
+    } on DioException catch (e) {
+      throw ApiException.from(e);
+    }
+  }, (json) => Summary.fromJson(json! as Map<String, dynamic>));
 });

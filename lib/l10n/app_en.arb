@@ -214,5 +214,101 @@
   "profileChangePassword": "Change password",
   "profileNewPassword": "New password",
   "profilePasswordRule": "At least 8 characters, with upper and lower case letters and a number",
-  "profilePasswordChanged": "Password updated"
+  "profilePasswordChanged": "Password updated",
+  "offlineBanner": "Offline — showing saved data",
+  "savingsEmptyTitle": "No savings plans yet",
+  "savingsEmptyBody": "Create a goal and track how close you are.",
+  "savingsNew": "New plan",
+  "savingsEdit": "Edit plan",
+  "savingsName": "Name",
+  "savingsTarget": "Target amount",
+  "savingsLinkedCategory": "Linked category",
+  "savingsLinkedHint": "Transactions in this category count as contributions.",
+  "savingsNoLink": "None",
+  "savingsArchived": "Archived",
+  "savingsArchive": "Archive plan",
+  "savingsDeleteConfirm": "Delete the plan \"{name}\" and its contributions?",
+  "@savingsDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsRemaining": "{amount} to go",
+  "@savingsRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsReached": "Goal reached!",
+  "savingsContributions": "Contributions",
+  "savingsAddContribution": "Add contribution",
+  "savingsNoContributions": "No contributions yet",
+  "savingsAuto": "Automatic · {category}",
+  "@savingsAuto": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsContributionDeleteConfirm": "Delete this contribution?",
+  "savingsNote": "Note",
+  "scheduledEmptyTitle": "No scheduled payments",
+  "scheduledEmptyBody": "Recurring income and bills are recorded automatically on their date.",
+  "scheduledNew": "New scheduled payment",
+  "scheduledEdit": "Edit scheduled payment",
+  "scheduledName": "Name",
+  "scheduledPeriod": "Repeats",
+  "scheduledStart": "Starts",
+  "scheduledEnd": "Ends",
+  "scheduledSpecificDay": "Day of the month",
+  "scheduledNext": "Next: {date}",
+  "@scheduledNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledPaused": "Paused",
+  "scheduledMonthlyEstimate": "About {amount} per month in active expenses",
+  "@scheduledMonthlyEstimate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledDeleteConfirm": "Delete \"{name}\"? Transactions already recorded stay.",
+  "@scheduledDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledCategoryRequired": "Choose a category",
+  "scheduledEndBeforeStart": "The end date must be after the start",
+  "periodDaily": "Daily",
+  "periodWeekly": "Weekly",
+  "periodBiWeekly": "Every 2 weeks",
+  "periodMonthly": "Monthly",
+  "periodQuarterly": "Quarterly",
+  "periodYearly": "Yearly",
+  "moreCharts": "Charts",
+  "chartsTitle": "Spending by category",
+  "chartsEmpty": "No expenses with a category this year",
+  "chartsTotalYear": "Total {year}",
+  "@chartsTotalYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledDayInvalid": "Enter a day from 1 to 31"
 }
