@@ -1,0 +1,218 @@
+{
+  "@@locale": "en",
+  "appName": "Goals",
+  "tagline": "Personal finance, made simple.",
+  "commonCancel": "Cancel",
+  "commonRetry": "Retry",
+  "commonComingSoon": "Coming soon",
+  "commonSearch": "Search",
+  "authEmail": "Email",
+  "authPassword": "Password",
+  "authShowPassword": "Show password",
+  "authHidePassword": "Hide password",
+  "authSignIn": "Sign in",
+  "authNoAccount": "No account?",
+  "authCreateOne": "Create one",
+  "authForgotPassword": "Forgot password?",
+  "authRegisterTitle": "Create account",
+  "authName": "Name",
+  "authSignUp": "Sign up",
+  "authHaveAccount": "Already have an account?",
+  "authSignInLink": "Sign in",
+  "authCheckEmailTitle": "Check your email!",
+  "authCheckEmailBody": "We've sent a verification link to {email}. Verify your account so you can sign in.",
+  "@authCheckEmailBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authBackToLogin": "Back to sign in",
+  "authResetTitle": "Reset password",
+  "authResetBody": "Enter your email and we'll send you a link to choose a new password.",
+  "authSendResetLink": "Send link",
+  "authResetSent": "If the email exists, you'll receive a recovery link shortly.",
+  "authSessionExpired": "Your session expired. Please sign in again.",
+  "validationRequired": "This field is required",
+  "validationEmail": "Enter a valid email",
+  "validationPasswordLength": "Password must be at least 8 characters",
+  "errorInvalidCredentials": "Incorrect email or password",
+  "errorEmailNotVerified": "Please verify your email before signing in.",
+  "errorAccountDisabled": "This account is disabled. Contact an administrator.",
+  "errorEmailTaken": "That email is already registered",
+  "errorNetwork": "Can't reach the server. Check your connection.",
+  "errorTimeout": "The server took too long to respond.",
+  "errorServer": "Something went wrong on the server. Try again.",
+  "errorUnknown": "Something went wrong. Try again.",
+  "navHome": "Home",
+  "navTransactions": "Activity",
+  "navAdd": "Add",
+  "navBudgets": "Budgets",
+  "navMore": "More",
+  "homeGreeting": "Hi, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBalanceLabel": "Balance this month",
+  "homeIncome": "Income",
+  "homeExpenses": "Expenses",
+  "transactionsEmptyTitle": "No transactions yet",
+  "transactionsEmptyBody": "Tap + to record your first expense.",
+  "moreAccountSection": "Account",
+  "moreFinanceSection": "Finances",
+  "morePreferencesSection": "Preferences",
+  "moreProfile": "Profile",
+  "moreSavings": "Savings plans",
+  "moreScheduled": "Scheduled payments",
+  "moreCategories": "Categories",
+  "moreAccounts": "Accounts",
+  "moreCards": "Cards",
+  "moreLanguage": "Language",
+  "moreTheme": "Theme",
+  "moreCurrency": "Currency",
+  "moreLogout": "Sign out",
+  "moreLogoutConfirm": "Sign out of Goals on this device?",
+  "moreVersion": "Version {version}",
+  "@moreVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "languageEnglish": "English",
+  "languageSpanish": "Español",
+  "commonSave": "Save",
+  "commonDelete": "Delete",
+  "commonUndo": "Undo",
+  "commonSeeAll": "See all",
+  "commonOptional": "Optional",
+  "commonToday": "Today",
+  "commonYesterday": "Yesterday",
+  "commonAdd": "Add",
+  "commonDeleteTitle": "Delete?",
+  "commonSaved": "Saved",
+  "commonDeleted": "Deleted",
+  "validationAmount": "Enter an amount greater than 0",
+  "txExpense": "Expense",
+  "txIncome": "Income",
+  "txDescription": "Description",
+  "txDescriptionHint": "What was it? (optional)",
+  "txCategory": "Category",
+  "txNoCategory": "No category",
+  "txPaidWith": "Paid with",
+  "txReceivedIn": "Received in",
+  "txCash": "Cash",
+  "txDate": "Date",
+  "txNew": "New transaction",
+  "txEdit": "Edit transaction",
+  "txDeleted": "Transaction deleted",
+  "txSaved": "Transaction saved",
+  "txSelectSource": "Choose a card or account",
+  "txDeleteConfirm": "Delete this transaction?",
+  "txFilterAll": "All",
+  "txFilterExpenses": "Expenses",
+  "txFilterIncome": "Income",
+  "txEmptyFiltered": "Nothing matches this filter",
+  "homeTopCategories": "Where your money went",
+  "homeRecent": "Latest transactions",
+  "homeNoExpenses": "No expenses this month",
+  "homeMonthlyBudget": "Monthly budget",
+  "budgetLeft": "{amount} left",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "{amount} over",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetSpentOf": "{spent} of {total}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsMonthlyTitle": "Monthly budget",
+  "budgetsSet": "Set budget",
+  "budgetsNoMonthly": "No budget for this month yet.",
+  "budgetsByCategory": "By category",
+  "budgetsCategoryEmpty": "Give a category a monthly limit to track it here.",
+  "budgetsManageCategories": "Manage categories",
+  "budgetsAmount": "Amount",
+  "budgetsDeleteConfirm": "Delete the budget for this month?",
+  "categoryName": "Name",
+  "categoryType": "Type",
+  "categoryColor": "Color",
+  "categoryMonthlyLimit": "Monthly limit",
+  "categoryNew": "New category",
+  "categoryEdit": "Edit category",
+  "categoriesEmpty": "No categories yet",
+  "categoryDeleteConfirm": "Delete \"{name}\"? Its transactions will stay without a category.",
+  "@categoryDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountName": "Name",
+  "accountInitialBalance": "Initial balance",
+  "accountExcluded": "Keep out of totals",
+  "accountExcludedHint": "Its transactions won't count on the dashboard.",
+  "accountNew": "New account",
+  "accountEdit": "Edit account",
+  "accountsEmpty": "No accounts yet",
+  "accountDeleteConfirm": "Delete the account \"{name}\"?",
+  "@accountDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountExcludedBadge": "Not in totals",
+  "cardName": "Name",
+  "cardLast4": "Last 4 digits",
+  "cardLast4Invalid": "Enter the last 4 digits",
+  "cardNew": "New card",
+  "cardEdit": "Edit card",
+  "cardsEmpty": "No cards yet",
+  "cardDeleteConfirm": "Delete the card \"{name}\"?",
+  "@cardDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileName": "Name",
+  "profileEmail": "Email",
+  "profileCurrentPassword": "Current password",
+  "profileCurrentPasswordHint": "Needed only to change your email",
+  "profileSaved": "Profile updated",
+  "profileChangePassword": "Change password",
+  "profileNewPassword": "New password",
+  "profilePasswordRule": "At least 8 characters, with upper and lower case letters and a number",
+  "profilePasswordChanged": "Password updated"
+}
