@@ -48,6 +48,8 @@ app.*.map.json
 .widget_preview/
 
 # Secrets / signing
+# Respaldo local de la llave de firma (ver secrets/RESTAURAR.md). Nunca subir.
+/secrets/
 /android/key.properties
 *.jks
 *.keystore
