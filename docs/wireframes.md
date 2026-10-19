@@ -6,8 +6,9 @@ Bocetos para alinear la estructura antes de diseñar en detalle. Se basan en los
 
 | Elemento | Decisión |
 |---|---|
-| Base | Material 3, `ColorScheme.fromSeed(#4F46E5)` (índigo, el mismo primario de la web), claro y oscuro |
-| Color con significado | Ingreso: verde · Gasto: rojo suave · Alerta: ámbar. El resto en neutros |
+| Base | Material 3 con la paleta de goalssis.org: marca esmeralda `#059669` (`#10B981` en oscuro) y superficies grises neutras; claro y oscuro |
+| Color con significado | Ingreso: verde de la marca · Gasto: rosa · Alerta: ámbar. El resto en neutros |
+| Logo | El de goalssis.org (`favicon.svg`): círculo `#1EA38C` con línea de tendencia `#0F172A` |
 | Tipografía | Roboto del sistema. Montos en `displaySmall`/`headlineMedium` con cifras tabulares |
 | Formas | Tarjetas con radio 16, sin sombras fuertes (elevación tonal) |
 | Iconos | Material Symbols Outlined |

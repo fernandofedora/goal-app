@@ -32,6 +32,17 @@ flutter run --dart-define=API_URL=http://192.168.1.50:4000      # teléfono fís
 flutter build apk --release --dart-define=API_URL=https://<dominio-prod>
 ```
 
+## APK de prueba (producción, sin Google Play)
+
+```bash
+scripts/build_release.sh https://api.goalssis.org
+adb install -r build/app/outputs/flutter-apk/app-release.apk   # teléfono por USB
+```
+
+El script exige `https` y una URL sin `/api`, y ofusca el código. Los símbolos para leer stack traces quedan en `build/symbols/`. El APK también se puede pasar al teléfono y abrirlo ahí; Android pide permitir "instalar apps desconocidas".
+
+**Firma:** `android/key.properties` (git-ignored) apunta a la llave `~/.goals-keys/goals-upload.jks`. Es la misma que se usará en Google Play: **respalda ambos archivos fuera de la Mac**. Si se pierden, no se pueden publicar actualizaciones de la app con la misma identidad. Sin `key.properties` (p. ej. en CI), el build de release se firma con la llave debug.
+
 ## Textos (i18n)
 
 Los textos viven en `lib/l10n/app_en.arb` (plantilla) y `lib/l10n/app_es.arb`; mantén ambos en sync. `flutter pub get` o `flutter run` regeneran `app_localizations*.dart`; también se puede correr `flutter gen-l10n`. En el código: `context.l10n.miClave`.

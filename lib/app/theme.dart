@@ -15,13 +15,13 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color warning;
 
   static const light = AppColors(
-    income: Color(0xFF15803D),
+    income: Color(0xFF059669),
     expense: Color(0xFFE11D48),
     warning: Color(0xFFD97706),
   );
 
   static const dark = AppColors(
-    income: Color(0xFF4ADE80),
+    income: Color(0xFF34D399),
     expense: Color(0xFFFB7185),
     warning: Color(0xFFFBBF24),
   );
@@ -68,21 +68,63 @@ abstract final class Radii {
   static const double button = 14;
 }
 
+/// Paleta de goalssis.org: marca esmeralda (`--brand: #059669`) sobre
+/// superficies grises neutras (escala `neutral` de Tailwind), sin tintes.
 abstract final class AppTheme {
-  /// Mismo primario que la web (`--primary: #4f46e5`).
-  static const Color seed = Color(0xFF4F46E5);
+  static const Color brand = Color(0xFF059669); // emerald-600
 
   static ThemeData light() => _build(Brightness.light);
 
   static ThemeData dark() => _build(Brightness.dark);
 
-  static ThemeData _build(Brightness brightness) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: seed,
+  static ColorScheme _scheme(Brightness brightness) {
+    final base = ColorScheme.fromSeed(
+      seedColor: brand,
       brightness: brightness,
-      // fidelity mantiene el primario cerca del índigo de la web.
       dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
     );
+    if (brightness == Brightness.light) {
+      return base.copyWith(
+        primary: brand,
+        onPrimary: Colors.white,
+        primaryContainer: const Color(0xFFD1FAE5), // emerald-100
+        onPrimaryContainer: const Color(0xFF064E3B), // emerald-900
+        secondaryContainer: const Color(0xFFD1FAE5),
+        onSecondaryContainer: const Color(0xFF064E3B),
+        surface: Colors.white,
+        onSurface: const Color(0xFF171717), // neutral-900
+        onSurfaceVariant: const Color(0xFF737373), // neutral-500
+        surfaceContainerLowest: Colors.white,
+        surfaceContainerLow: const Color(0xFFF5F5F5), // neutral-100
+        surfaceContainer: const Color(0xFFF5F5F5),
+        surfaceContainerHigh: const Color(0xFFEDEDED),
+        surfaceContainerHighest: const Color(0xFFE5E5E5), // neutral-200
+        outline: const Color(0xFFA3A3A3),
+        outlineVariant: const Color(0xFFE5E5E5),
+      );
+    }
+    return base.copyWith(
+      primary: const Color(0xFF10B981), // emerald-500 (más legible en oscuro)
+      onPrimary: const Color(0xFF0A0A0A),
+      primaryContainer: const Color(0xFF064E3B),
+      onPrimaryContainer: const Color(0xFFA7F3D0), // emerald-200
+      secondaryContainer: const Color(0xFF064E3B),
+      onSecondaryContainer: const Color(0xFFA7F3D0),
+      surface: const Color(0xFF0A0A0A), // neutral-950
+      onSurface: const Color(0xFFE5E5E5), // neutral-200
+      onSurfaceVariant: const Color(0xFFA3A3A3), // neutral-400
+      surfaceContainerLowest: const Color(0xFF0A0A0A),
+      surfaceContainerLow: const Color(0xFF171717), // neutral-900
+      surfaceContainer: const Color(0xFF171717),
+      surfaceContainerHigh: const Color(0xFF262626), // neutral-800
+      surfaceContainerHighest: const Color(0xFF262626),
+      outline: const Color(0xFF737373),
+      outlineVariant: const Color(0xFF404040), // neutral-700
+    );
+  }
+
+  static ThemeData _build(Brightness brightness) {
+    final scheme = _scheme(brightness);
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,

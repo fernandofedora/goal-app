@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/theme.dart';
+import '../../../core/ui/goals_logo.dart';
 import '../../../core/ui/l10n.dart';
 
 /// Logo + nombre de la app.
@@ -14,18 +15,7 @@ class BrandMark extends StatelessWidget {
     final theme = Theme.of(context);
     return Column(
       children: [
-        Container(
-          padding: const EdgeInsets.all(Space.md),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.primary,
-            borderRadius: BorderRadius.circular(Radii.card),
-          ),
-          child: Icon(
-            Icons.savings_outlined,
-            size: 36,
-            color: theme.colorScheme.onPrimary,
-          ),
-        ),
+        const GoalsLogo(size: 72),
         const SizedBox(height: Space.md),
         Text(context.l10n.appName, style: theme.textTheme.headlineMedium),
         if (showTagline) ...[

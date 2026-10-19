@@ -12,7 +12,7 @@ App móvil nativa de **Goals System** que consume el mismo backend que la web (`
 Flutter encaja porque la web no comparte componentes con móvil, y Material 3 da una base minimalista lista para usar.
 
 ### Stack propuesto
-- **Flutter 3.47 estable**, Dart 3, Material 3 (tema claro/oscuro con `ColorScheme.fromSeed` sobre el índigo de la web, `#4F46E5`).
+- **Flutter 3.47 estable**, Dart 3, Material 3 (tema claro/oscuro con la paleta de goalssis.org: esmeralda `#059669` y grises neutros; logo e ícono iguales al favicon del sitio).
 - **Estado:** `flutter_riverpod`.
 - **Navegación:** `go_router` (con redirect según sesión).
 - **HTTP:** `dio` con interceptor (Bearer JWT, logout automático en 401 fuera de `/auth/*`, igual que `src/api.js` de la web).

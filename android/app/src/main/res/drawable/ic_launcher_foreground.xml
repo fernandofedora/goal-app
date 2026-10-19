@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Línea de tendencia del logo de goalssis.org (favicon.svg), escalada x1.2
+     al lienzo de 108dp del ícono adaptativo. El círculo lo da la máscara. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M32.4,66 L44.4,51.6 L54,58.8 L70.8,37.2"
+        android:strokeColor="#0F172A"
+        android:strokeWidth="4.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+</vector>
