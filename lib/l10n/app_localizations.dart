@@ -1166,11 +1166,23 @@ abstract class AppLocalizations {
   /// **'Ends'**
   String get scheduledEnd;
 
-  /// No description provided for @scheduledSpecificDay.
+  /// No description provided for @scheduledNoEnd.
   ///
   /// In en, this message translates to:
-  /// **'Day of the month'**
-  String get scheduledSpecificDay;
+  /// **'No end date'**
+  String get scheduledNoEnd;
+
+  /// No description provided for @scheduledUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String scheduledUntil(String date);
+
+  /// No description provided for @scheduledOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get scheduledOngoing;
 
   /// No description provided for @scheduledNext.
   ///
@@ -1205,7 +1217,7 @@ abstract class AppLocalizations {
   /// No description provided for @scheduledEndBeforeStart.
   ///
   /// In en, this message translates to:
-  /// **'The end date must be after the start'**
+  /// **'The end date can\'t be before the start'**
   String get scheduledEndBeforeStart;
 
   /// No description provided for @periodDaily.
@@ -1267,12 +1279,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total {year}'**
   String chartsTotalYear(String year);
-
-  /// No description provided for @scheduledDayInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a day from 1 to 31'**
-  String get scheduledDayInvalid;
 }
 
 class _AppLocalizationsDelegate

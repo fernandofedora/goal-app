@@ -75,6 +75,45 @@ void main() {
     expect(body['CardId'], isNull);
     expect(body['description'], isNull);
     expect(body.containsKey('categoryId'), isFalse);
+    expect(body['endDate'], '2027-10-01');
+    expect(body.containsKey('specificDay'), isFalse);
+  });
+
+  test('pago programado sin fecha de fin: null al leer y al enviar', () {
+    final p = ScheduledPayment.fromJson({
+      'id': 7,
+      'name': 'Netflix',
+      'type': 'expense',
+      'amount': '15.99',
+      'period': 'monthly',
+      'startDate': '2026-01-10',
+      'endDate': null,
+      'nextDueDate': '2026-12-10',
+      'status': 'active',
+      'paymentMethod': 'cash',
+    });
+    expect(p.endDate, isNull);
+    expect(
+      ScheduledPayment.fromJson({
+        'id': 8,
+        'startDate': '2026-01-10',
+        'endDate': '2027-01-10',
+        'nextDueDate': '2026-12-10',
+      }).endDate,
+      DateTime(2027, 1, 10),
+    );
+
+    final body = ScheduledPayment.body(
+      name: 'Netflix',
+      type: TxType.expense,
+      amount: 15.99,
+      period: RepeatPeriod.monthly,
+      categoryId: 3,
+      method: PaymentMethod.cash,
+      startDate: DateTime(2026, 1, 10),
+    );
+    expect(body.containsKey('endDate'), isTrue);
+    expect(body['endDate'], isNull);
   });
 
   test('ApiException lee `msg` (scheduled-payments) además de `message`', () {

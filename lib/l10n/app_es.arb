@@ -178,13 +178,15 @@
   "scheduledPeriod": "Se repite",
   "scheduledStart": "Empieza",
   "scheduledEnd": "Termina",
-  "scheduledSpecificDay": "Día del mes",
+  "scheduledNoEnd": "Sin fecha de fin",
+  "scheduledUntil": "Hasta {date}",
+  "scheduledOngoing": "Indefinido",
   "scheduledNext": "Próximo: {date}",
   "scheduledPaused": "Pausado",
   "scheduledMonthlyEstimate": "Unos {amount} al mes en gastos activos",
   "scheduledDeleteConfirm": "¿Eliminar \"{name}\"? Los movimientos ya registrados se mantienen.",
   "scheduledCategoryRequired": "Elige una categoría",
-  "scheduledEndBeforeStart": "La fecha final debe ser posterior al inicio",
+  "scheduledEndBeforeStart": "La fecha de fin no puede ser anterior al inicio",
   "periodDaily": "Diario",
   "periodWeekly": "Semanal",
   "periodBiWeekly": "Quincenal",
@@ -194,6 +196,5 @@
   "moreCharts": "Gráficas",
   "chartsTitle": "Gasto por categoría",
   "chartsEmpty": "Sin gastos con categoría este año",
-  "chartsTotalYear": "Total {year}",
-  "scheduledDayInvalid": "Escribe un día del 1 al 31"
+  "chartsTotalYear": "Total {year}"
 }

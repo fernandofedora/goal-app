@@ -265,7 +265,16 @@
   "scheduledPeriod": "Repeats",
   "scheduledStart": "Starts",
   "scheduledEnd": "Ends",
-  "scheduledSpecificDay": "Day of the month",
+  "scheduledNoEnd": "No end date",
+  "scheduledUntil": "Until {date}",
+  "@scheduledUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledOngoing": "Ongoing",
   "scheduledNext": "Next: {date}",
   "@scheduledNext": {
     "placeholders": {
@@ -292,7 +301,7 @@
     }
   },
   "scheduledCategoryRequired": "Choose a category",
-  "scheduledEndBeforeStart": "The end date must be after the start",
+  "scheduledEndBeforeStart": "The end date can't be before the start",
   "periodDaily": "Daily",
   "periodWeekly": "Weekly",
   "periodBiWeekly": "Every 2 weeks",
@@ -309,6 +318,5 @@
         "type": "String"
       }
     }
-  },
-  "scheduledDayInvalid": "Enter a day from 1 to 31"
+  }
 }

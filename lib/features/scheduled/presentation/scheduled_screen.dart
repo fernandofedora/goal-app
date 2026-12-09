@@ -116,12 +116,15 @@ class _ScheduledTileState extends ConsumerState<_ScheduledTile> {
     final p = widget.payment;
     final colors = context.appColors;
     final isIncome = p.type == TxType.income;
-    final date = DateFormat.MMMd(
-      Localizations.localeOf(context).toLanguageTag(),
-    ).format(p.nextDueDate);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final next = DateFormat.MMMd(locale).format(p.nextDueDate);
+    final end = p.endDate;
     final subtitle = [
       periodLabel(l10n, p.period),
-      p.active ? l10n.scheduledNext(date) : l10n.scheduledPaused,
+      p.active ? l10n.scheduledNext(next) : l10n.scheduledPaused,
+      end == null
+          ? l10n.scheduledOngoing
+          : l10n.scheduledUntil(DateFormat.yMMMd(locale).format(end)),
     ].join(' · ');
 
     return Opacity(
@@ -167,9 +170,6 @@ class _ScheduledFormState extends ConsumerState<_ScheduledForm> {
         ? ''
         : amountForInput(widget.existing!.amount),
   );
-  late final _day = TextEditingController(
-    text: widget.existing?.specificDay?.toString() ?? '',
-  );
   late final _description = TextEditingController(
     text: widget.existing?.description,
   );
@@ -185,10 +185,13 @@ class _ScheduledFormState extends ConsumerState<_ScheduledForm> {
   late DateTime _end =
       widget.existing?.endDate ??
       DateTime(_start.year + 1, _start.month, _start.day);
+  // Al editar, un pago sin fecha de fin abre con el interruptor encendido.
+  late bool _noEnd =
+      widget.existing != null && widget.existing!.endDate == null;
 
   @override
   void dispose() {
-    for (final c in [_name, _amount, _day, _description]) {
+    for (final c in [_name, _amount, _description]) {
       c.dispose();
     }
     super.dispose();
@@ -216,7 +219,7 @@ class _ScheduledFormState extends ConsumerState<_ScheduledForm> {
         if (_categoryId == null) {
           throw UserFacingException(l10n.scheduledCategoryRequired);
         }
-        if (!_end.isAfter(_start)) {
+        if (!_noEnd && _end.isBefore(_start)) {
           throw UserFacingException(l10n.scheduledEndBeforeStart);
         }
         if ((_method == PaymentMethod.card && _cardId == null) ||
@@ -233,8 +236,7 @@ class _ScheduledFormState extends ConsumerState<_ScheduledForm> {
           cardId: _cardId,
           accountId: _accountId,
           startDate: _start,
-          endDate: _end,
-          specificDay: int.tryParse(_day.text.trim()),
+          endDate: _noEnd ? null : _end,
           description: _description.text,
         );
         existing == null
@@ -341,37 +343,24 @@ class _ScheduledFormState extends ConsumerState<_ScheduledForm> {
                 onChanged: (d) => setState(() => _start = d),
               ),
             ),
-            const SizedBox(width: Space.md),
-            Expanded(
-              child: DateField(
-                label: l10n.scheduledEnd,
-                value: _end,
-                onChanged: (d) => setState(() => _end = d),
+            if (!_noEnd) ...[
+              const SizedBox(width: Space.md),
+              Expanded(
+                child: DateField(
+                  label: l10n.scheduledEnd,
+                  value: _end,
+                  onChanged: (d) => setState(() => _end = d),
+                ),
               ),
-            ),
+            ],
           ],
         ),
-        if (_period == RepeatPeriod.monthly ||
-            _period == RepeatPeriod.quarterly ||
-            _period == RepeatPeriod.yearly) ...[
-          const SizedBox(height: Space.md),
-          TextFormField(
-            controller: _day,
-            keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: l10n.scheduledSpecificDay,
-              helperText: l10n.commonOptional,
-            ),
-            validator: (v) {
-              final text = (v ?? '').trim();
-              if (text.isEmpty) return null;
-              final day = int.tryParse(text);
-              return day == null || day < 1 || day > 31
-                  ? l10n.scheduledDayInvalid
-                  : null;
-            },
-          ),
-        ],
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.scheduledNoEnd),
+          value: _noEnd,
+          onChanged: (v) => setState(() => _noEnd = v),
+        ),
         const SizedBox(height: Space.md),
         TextFormField(
           controller: _description,

@@ -33,7 +33,8 @@ enum RepeatPeriod {
 }
 
 /// Pago o ingreso recurrente. El cron del servidor crea el movimiento en
-/// cada `nextDueDate` y lo pausa al llegar a `endDate` o si falla.
+/// cada `nextDueDate` y lo pausa al llegar a `endDate` o si falla. Sin
+/// `endDate` sigue hasta que alguien lo pause.
 class ScheduledPayment {
   const ScheduledPayment({
     required this.id,
@@ -42,12 +43,11 @@ class ScheduledPayment {
     required this.amount,
     required this.period,
     required this.startDate,
-    required this.endDate,
+    this.endDate,
     required this.nextDueDate,
     required this.active,
     required this.paymentMethod,
     this.description,
-    this.specificDay,
     this.category,
     this.card,
     this.account,
@@ -59,12 +59,11 @@ class ScheduledPayment {
   final double amount;
   final RepeatPeriod period;
   final DateTime startDate;
-  final DateTime endDate;
+  final DateTime? endDate;
   final DateTime nextDueDate;
   final bool active;
   final PaymentMethod paymentMethod;
   final String? description;
-  final int? specificDay;
   final Category? category;
   final PaymentCard? card;
   final Account? account;
@@ -83,12 +82,11 @@ class ScheduledPayment {
       amount: toDouble(json['amount']),
       period: RepeatPeriod.parse(json['period']),
       startDate: parseDateOnly(json['startDate']),
-      endDate: parseDateOnly(json['endDate']),
+      endDate: json['endDate'] == null ? null : parseDateOnly(json['endDate']),
       nextDueDate: parseDateOnly(json['nextDueDate']),
       active: json['status'] != 'paused',
       paymentMethod: PaymentMethod.parse(json['paymentMethod']),
       description: json['description'] as String?,
-      specificDay: toIntOrNull(json['specificDay']),
       category: category == null ? null : Category.fromJson(category),
       card: card == null ? null : PaymentCard.fromJson(card),
       account: account == null ? null : Account.fromJson(account),
@@ -106,8 +104,7 @@ class ScheduledPayment {
     int? cardId,
     int? accountId,
     required DateTime startDate,
-    required DateTime endDate,
-    int? specificDay,
+    DateTime? endDate,
     String? description,
   }) {
     final effective = type == TxType.income && method == PaymentMethod.card
@@ -123,8 +120,7 @@ class ScheduledPayment {
       'CardId': effective == PaymentMethod.card ? cardId : null,
       'AccountId': effective == PaymentMethod.account ? accountId : null,
       'startDate': formatDateOnly(startDate),
-      'endDate': formatDateOnly(endDate),
-      'specificDay': specificDay,
+      'endDate': endDate == null ? null : formatDateOnly(endDate),
       'description': (description?.trim().isEmpty ?? true)
           ? null
           : description!.trim(),

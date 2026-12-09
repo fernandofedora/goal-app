@@ -580,7 +580,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scheduledEnd => 'Termina';
 
   @override
-  String get scheduledSpecificDay => 'Día del mes';
+  String get scheduledNoEnd => 'Sin fecha de fin';
+
+  @override
+  String scheduledUntil(String date) {
+    return 'Hasta $date';
+  }
+
+  @override
+  String get scheduledOngoing => 'Indefinido';
 
   @override
   String scheduledNext(String date) {
@@ -605,7 +613,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scheduledEndBeforeStart =>
-      'La fecha final debe ser posterior al inicio';
+      'La fecha de fin no puede ser anterior al inicio';
 
   @override
   String get periodDaily => 'Diario';
@@ -638,7 +646,4 @@ class AppLocalizationsEs extends AppLocalizations {
   String chartsTotalYear(String year) {
     return 'Total $year';
   }
-
-  @override
-  String get scheduledDayInvalid => 'Escribe un día del 1 al 31';
 }
